@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import boto3
+from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,8 @@ NEEDS = {
 
 
 def read_quotas(session):
-    client = session.client("service-quotas")
+    # AWS limits how fast this list can be read, so slow down and retry when told to.
+    client = session.client("service-quotas", config=Config(retries={"mode": "adaptive", "total_max_attempts": 12}))
     quotas = {}
     # Default values first, then values applied to this account on top.
     for operation in ("list_aws_default_service_quotas", "list_service_quotas"):
@@ -58,8 +60,11 @@ def main():
     settings = {"AWS_REGION": args.region, "ACCOUNT_ID": identity["Account"],
                 "PROJECT_STACK": args.stack, "BEDROCK_MODEL_ID": args.model_id}
     ready = True
-    print("Reading SageMaker quotas (about a minute)...")
-    quotas = read_quotas(session)
+    print("Reading SageMaker quotas (up to a few minutes)...")
+    try:
+        quotas = read_quotas(session)
+    except (BotoCoreError, ClientError) as error:
+        sys.exit(f"Could not read SageMaker quotas: {error}\nWait a minute, then run this again.")
     for setting, (usage, types) in NEEDS.items():
         chosen = next((t for t in types if quotas.get(f"{t} for {usage}", 0) >= 1), None)
         if chosen:
