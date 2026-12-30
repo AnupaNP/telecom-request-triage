@@ -1,0 +1,63 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Real-time SageMaker endpoint for one approved triage model (adapted from the workshop)
+Parameters:
+  ArtifactBucket:
+    Type: String
+  ArtifactKey:
+    Type: String
+  ImageUri:
+    Type: String
+    Description: Exact image reference with a sha256 digest, taken from the approved package
+    AllowedPattern: '.+@sha256:[a-f0-9]{64}'
+  InstanceType:
+    Type: String
+  ModelExecutionRoleArn:
+    Type: String
+    Description: ModelExecutionRoleArn output of the GitHub IAM stack
+  ReleaseVersion:
+    Type: String
+  ModelPackageArn:
+    Type: String
+Resources:
+  EndpointLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/sagemaker/Endpoints/${AWS::StackName}'
+      RetentionInDays: 7
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref ModelExecutionRoleArn
+      Tags:
+        - Key: ProjectStack
+          Value: !Ref AWS::StackName
+      # The container needs no internet access, so it gets none.
+      EnableNetworkIsolation: true
+      PrimaryContainer:
+        Image: !Ref ImageUri
+        ModelDataUrl: !Sub 's3://${ArtifactBucket}/${ArtifactKey}'
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      Tags:
+        - Key: ProjectStack
+          Value: !Ref AWS::StackName
+      ProductionVariants:
+        - VariantName: AllTraffic
+          InitialInstanceCount: 1
+          InitialVariantWeight: 1
+          InstanceType: !Ref InstanceType
+          ModelName: !GetAtt Model.ModelName
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    DependsOn: EndpointLogs
+    Properties:
+      EndpointName: !Ref AWS::StackName
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+Outputs:
+  EndpointName:
+    Value: !GetAtt Endpoint.EndpointName
+  ReleaseVersion:
+    Value: !Ref ReleaseVersion
+  ModelPackageArn:
+    Value: !Ref ModelPackageArn

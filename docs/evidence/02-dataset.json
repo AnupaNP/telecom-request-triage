@@ -1,0 +1,20 @@
+{
+  "dataset": "bitext/Bitext-telco-llm-chatbot-training-dataset",
+  "license": "CDLA-Sharing-1.0",
+  "file": "bitext-telco-llm-chatbot-training-dataset.csv",
+  "revision": "eacc593a96d75ec6da0887f081ff0dfc442fccab",
+  "rows_downloaded": 26000,
+  "rows_after_duplicate_removal": 24606,
+  "conflicting_texts_dropped": 0,
+  "rows_used": 4200,
+  "rows_per_category": {
+    "BILLING": 600,
+    "COMPLAINTS": 600,
+    "CONSUMPTION": 600,
+    "CONTACT": 600,
+    "PAYMENT": 600,
+    "SERVICES": 600,
+    "SUBSCRIPTION": 600
+  },
+  "output_sha256": "c8f1854e6066550442c3233afd4bd3e4387afe3bdc0f8c126df3c3ea4081ea73"
+}

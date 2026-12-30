@@ -1,0 +1,32 @@
+# Runs on every push. Needs no AWS access.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt cfn-lint
+      - name: Show the bad model being rejected
+        run: pytest -v -s tests/test_release_gate.py
+      - name: All tests
+        run: pytest -q
+      - name: Check the AWS templates
+        run: cfn-lint infra/*.yaml app/template.yaml
+      - name: Train, evaluate and serve in the real containers
+        run: bash scripts/smoke_containers.sh

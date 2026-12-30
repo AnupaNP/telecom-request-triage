@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+artifacts/
+.aws-sam/
+.DS_Store
+# Local settings and downloaded data are never committed
+config.env
+.env*
+data/requests.csv
+data/requests.meta.json
+*.pem

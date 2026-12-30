@@ -1,0 +1,30 @@
+[
+  {
+    "parameter": "MinimumMacroF1",
+    "metric": "multiclass_classification_metrics.macro_f1.value",
+    "type": "Float",
+    "minimum": 0.85,
+    "reason": "Overall quality, with all seven teams counted equally."
+  },
+  {
+    "parameter": "MinimumClassRecall",
+    "metric": "multiclass_classification_metrics.min_class_recall.value",
+    "type": "Float",
+    "minimum": 0.75,
+    "reason": "The weakest team still receives at least three in four of its requests."
+  },
+  {
+    "parameter": "MinimumComplaintsRecall",
+    "metric": "multiclass_classification_metrics.complaints_recall.value",
+    "type": "Float",
+    "minimum": 0.85,
+    "reason": "A complaint sent to the wrong team is the costliest mistake: it delays an unhappy customer."
+  },
+  {
+    "parameter": "MinimumClassSupport",
+    "metric": "data_quality.min_class_support.value",
+    "type": "Integer",
+    "minimum": 100,
+    "reason": "With at least 100 test rows per class, one wrong answer moves recall by one point at most."
+  }
+]
