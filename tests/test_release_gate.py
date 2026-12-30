@@ -30,7 +30,7 @@ def train_and_report(x_train, x_test, y_train, y_test):
 
 
 def good_report(**changes):
-    metrics = {"macro_f1": 0.95, "min_class_recall": 0.90, "complaints_recall": 0.93}
+    metrics = {"macro_f1": 0.97, "min_class_recall": 0.93, "complaints_recall": 0.97}
     support = changes.pop("min_class_support", 150)
     metrics.update(changes)
     return {"multiclass_classification_metrics": {k: {"value": v} for k, v in metrics.items()},
@@ -63,7 +63,7 @@ def test_good_report_is_registered():
 
 
 @pytest.mark.parametrize("change", [
-    {"macro_f1": 0.84}, {"min_class_recall": 0.74}, {"complaints_recall": 0.84}, {"min_class_support": 99},
+    {"macro_f1": 0.94}, {"min_class_recall": 0.89}, {"complaints_recall": 0.94}, {"min_class_support": 99},
 ])
 def test_missing_any_single_criterion_is_enough_to_reject(change):
     assert run_gate(good_report(**change))[0] == "RejectBelowThreshold"

@@ -13,9 +13,9 @@ An ML model routes each customer request to one of seven teams. A foundation mod
 
 All four must hold on held-back data, with duplicates removed before the split:
 
-- **Macro-F1 ≥ 0.85:** all teams count equally.
-- **Lowest team recall ≥ 0.75:** no team is neglected.
-- **Complaints recall ≥ 0.85:** a misrouted complaint costs most.
+- **Macro-F1 ≥ 0.95:** all teams count equally. The first model scored 0.997, so a lower score signals a fault.
+- **Lowest team recall ≥ 0.90:** no team is neglected.
+- **Complaints recall ≥ 0.95:** a misrouted complaint costs most.
 - **At least 100 test rows per team:** one error moves recall by one point at most.
 
 A local test trains a model on shuffled labels, and the same gate rejects it. Passing models wait as *PendingManualApproval*. A reviewer approves with a reason, and deployment refuses anything else. Released version `[v1]`: macro-F1 `[ ]`, lowest recall `[ ]`, complaints recall `[ ]`.

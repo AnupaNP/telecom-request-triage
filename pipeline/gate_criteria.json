@@ -3,21 +3,21 @@
     "parameter": "MinimumMacroF1",
     "metric": "multiclass_classification_metrics.macro_f1.value",
     "type": "Float",
-    "minimum": 0.85,
-    "reason": "Overall quality, with all seven teams counted equally."
+    "minimum": 0.95,
+    "reason": "Overall quality, with all seven teams counted equally. The first model scored 0.997, so a release below 0.95 means something has gone wrong."
   },
   {
     "parameter": "MinimumClassRecall",
     "metric": "multiclass_classification_metrics.min_class_recall.value",
     "type": "Float",
-    "minimum": 0.75,
-    "reason": "The weakest team still receives at least three in four of its requests."
+    "minimum": 0.90,
+    "reason": "The weakest team still receives at least nine in ten of its requests."
   },
   {
     "parameter": "MinimumComplaintsRecall",
     "metric": "multiclass_classification_metrics.complaints_recall.value",
     "type": "Float",
-    "minimum": 0.85,
+    "minimum": 0.95,
     "reason": "A complaint sent to the wrong team is the costliest mistake: it delays an unhappy customer."
   },
   {
