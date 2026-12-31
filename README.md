@@ -1,6 +1,6 @@
 # Telecom Request Triage
 
-Routes telecom customer requests to the right team with a custom ML model, and drafts a safe note for the agent with a managed foundation model. Built on AWS for the Applied AI Deployment assessment, MSc in Data Science and AI, University of Moratuwa.
+Routes telecom customer requests to the right team with a custom ML model, and drafts a safe note for the agent with a managed foundation model. Built on AWS for the Applied AI Deployment assessment, MSc in DS & AI - UoM.
 
 ![Architecture](docs/architecture.png)
 
