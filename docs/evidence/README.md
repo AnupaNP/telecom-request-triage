@@ -8,7 +8,7 @@ Save each file here with the name shown. Hide your AWS account ID if you make th
 | Gate and failure test (10) | Output of `pytest -v -s tests/test_release_gate.py` showing the rejection | `02-gate-failure-test.png` |
 | | Dataset record from `data/requests.meta.json` | `02-dataset.json` |
 | Registry, versioning, approval (10) | Model version with metrics, *Approved* status and reason | `03-registry.png` |
-| Separate CI/CD deployment (10) | GitHub Actions run of *Deploy approved model* | `04-deploy-run.png` + link |
+| Separate CI/CD deployment (10) | GitHub Actions run of *Deploy approved model* | `04-deploy-run.png`, [workflow runs](https://github.com/AnupaNP/telecom-request-triage/actions/workflows/deploy-model.yml) |
 | Authenticated inference (7) | Output of `04_verify_inference.py`: signed 200, unsigned 403, model version | `05-inference.png` |
 | Rollback (3) | [Decision note, section 5](../TECHNICAL_DECISIONS.md#5-rollback) | |
 | FM integration (10) | `06_call_api.py normal` | `06-fm-normal.png` |

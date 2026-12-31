@@ -140,6 +140,7 @@ def test_text_masked_by_the_guardrail_is_what_the_model_receives(aws):
     _, body = send("no signal at 12 Temple Road")
     assert "{ADDRESS}" in aws.model_prompts[0] and "Temple" not in aws.model_prompts[0]
     assert body["aiNote"]["status"] == "OK"
+    assert "Temple" not in json.dumps([body, aws.saved], default=str)  # hidden in the saved copy too
 
 
 @pytest.mark.parametrize("text", ["I was charged Rs. 2500 on 12/12/2026 for 100GB", "I am Very angry about this"])

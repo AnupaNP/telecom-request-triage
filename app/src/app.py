@@ -129,7 +129,8 @@ def triage(message, channel, fault, services, remaining_ms):
         "classification": classification,
         "aiNote": note,
         "privacy": {"removedByCode": removed, "textSentToFoundationModel": sent},
-        "redactedText": safe_text,
+        # The saved copy is the most masked version we have: the guardrail also hides addresses.
+        "redactedText": sent or safe_text,
     }
 
 

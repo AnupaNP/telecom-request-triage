@@ -1,6 +1,10 @@
 {
   "normal": {
-    "about": "Ordinary complaint, no personal data",
+    "about": "Ordinary billing question, no personal data",
+    "message": "My bill has a charge I do not recognise. Please check it and tell me what it is for."
+  },
+  "unsure": {
+    "about": "Network fault: the training data has few like it, so the ML score is low and a person decides",
     "message": "The signal at my house has been very weak for a week and calls keep dropping. Please send someone to check it."
   },
   "pii": {

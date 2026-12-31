@@ -3,6 +3,7 @@
 Usage:
   python3 scripts/06_call_api.py normal
   python3 scripts/06_call_api.py pii
+  python3 scripts/06_call_api.py unsure
   python3 scripts/06_call_api.py normal --simulate fm_timeout
   python3 scripts/06_call_api.py normal --unsigned
   python3 scripts/06_call_api.py --text "your own words"
