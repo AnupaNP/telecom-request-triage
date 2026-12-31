@@ -18,4 +18,3 @@ Screenshots are from the live AWS run on 31 December 2026. The AWS account ID is
 | Failure handling (6) | `06_call_api.py normal --simulate fm_timeout` | `10-fm-timeout.png` |
 | Cost clean-up | Output of `99_cleanup.sh all` | `11-cleanup.png` |
 
-Demo video (4 min 15 s, captions, no sound): [docs/demo.mp4](../demo.mp4)
