@@ -21,9 +21,11 @@ done
 user="$(id -u):$(id -g)"
 
 echo "== Train"
-docker run --rm --network none --user "$user" -v "$work/data:/opt/ml/input/data/train:ro" \
-  -v "$work/model:/opt/ml/model" -e TRIAGE_MODEL_VERSION=smoke triage:training train
-tar -czf "$work/archive/model.tar.gz" -C "$work/model" request_classifier.joblib model-version.txt
+docker run --rm --network none --user "$user" --entrypoint python -v "$work/data:/opt/ml/processing/data:ro" \
+  -v "$work/archive:/opt/ml/processing/model" -e TRIAGE_MODEL_VERSION=smoke -e TRIAGE_MODEL_DIR=/tmp/model \
+  -e TRIAGE_DATA_PATH=/opt/ml/processing/data/requests.csv \
+  -e TRIAGE_MODEL_ARCHIVE=/opt/ml/processing/model/model.tar.gz triage:training /opt/program/train.py
+tar -xzf "$work/archive/model.tar.gz" -C "$work/model"
 
 echo "== Evaluate"
 docker run --rm --network none --user "$user" --entrypoint python -v "$work/data:/data:ro" \

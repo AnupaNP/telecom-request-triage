@@ -10,7 +10,7 @@ if [[ "$#" != 1 || ! "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$ ]]; then
   exit 2
 fi
 source scripts/common.sh
-: "${TRAINING_INSTANCE_TYPE:?}" "${EVALUATION_INSTANCE_TYPE:?}" "${ENDPOINT_INSTANCE_TYPE:?}"
+: "${JOB_INSTANCE_TYPE:?}" "${ENDPOINT_INSTANCE_TYPE:?}"
 [[ -f data/requests.csv ]] || { echo "Run python3 scripts/prepare_data.py first." >&2; exit 2; }
 docker info >/dev/null
 
@@ -60,7 +60,7 @@ trap 'rm -f -- "$definition"' EXIT
 python3 pipeline/definition.py --bucket "$bucket" --dataset-uri "$data_uri" \
   --training-image "$training_image" --serving-image "$serving_image" --job-role "$job_role" \
   --package-group "$PROJECT_STACK-registry" --version "$version" \
-  --training-type "$TRAINING_INSTANCE_TYPE" --evaluation-type "$EVALUATION_INSTANCE_TYPE" \
+  --training-type "$JOB_INSTANCE_TYPE" --evaluation-type "$JOB_INSTANCE_TYPE" \
   --serving-type "$ENDPOINT_INSTANCE_TYPE" > "$definition"
 definition_key="pipelines/$version/$(sha256 "$definition").json"
 aws s3 cp --only-show-errors "$definition" "s3://$bucket/$definition_key"

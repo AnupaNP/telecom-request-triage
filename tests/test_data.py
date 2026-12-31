@@ -25,3 +25,21 @@ def test_sample_is_balanced_over_intents_and_repeatable():
     picked = sample(rows, 20)
     assert sum(r["intent"] == "a" for r in picked) == 10
     assert picked == sample(rows, 20)
+
+
+def test_training_packs_a_model_that_evaluation_can_read(tmp_path, monkeypatch):
+    """TrainModel runs as a processing job, so train.py must make model.tar.gz itself."""
+    import evaluate
+    import train
+    from make_synthetic_sample import write
+
+    data, archive = tmp_path / "requests.csv", tmp_path / "output" / "model.tar.gz"
+    write(data)
+    monkeypatch.setenv("TRIAGE_DATA_PATH", str(data))
+    monkeypatch.setenv("TRIAGE_MODEL_DIR", str(tmp_path / "model"))
+    monkeypatch.setenv("TRIAGE_MODEL_ARCHIVE", str(archive))
+    monkeypatch.setenv("TRIAGE_MODEL_VERSION", "v9")
+    train.main()
+    model, version = evaluate.read_archive(archive)
+    assert version == "v9"
+    assert model.predict(["cancel my plan"])[0] == "SUBSCRIPTION"

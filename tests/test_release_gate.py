@@ -73,4 +73,7 @@ def test_registration_is_only_reachable_through_the_gate():
     definition = build_definition(**PLACEHOLDERS)
     assert [s["Name"] for s in definition["Steps"]] == ["TrainModel", "EvaluateModel", "CheckReleaseCriteria"]
     register = definition["Steps"][2]["Arguments"]["IfSteps"][0]
+    model_file = register["Arguments"]["InferenceSpecification"]["Containers"][0]["ModelDataUrl"]
+    evaluated_file = definition["Steps"][1]["Arguments"]["ProcessingInputs"][0]["S3Input"]["S3Uri"]
+    assert model_file == evaluated_file  # the file that was tested is the file that is registered
     assert register["Arguments"]["ModelApprovalStatus"] == "PendingManualApproval"

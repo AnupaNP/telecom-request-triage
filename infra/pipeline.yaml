@@ -35,13 +35,6 @@ Resources:
                     iam:PassedToService: sagemaker.amazonaws.com
               - Effect: Allow
                 Action:
-                  - sagemaker:CreateTrainingJob
-                  - sagemaker:DescribeTrainingJob
-                  - sagemaker:StopTrainingJob
-                  - sagemaker:AddTags
-                Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:training-job/*'
-              - Effect: Allow
-                Action:
                   - sagemaker:CreateProcessingJob
                   - sagemaker:DescribeProcessingJob
                   - sagemaker:StopProcessingJob

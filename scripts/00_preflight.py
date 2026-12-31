@@ -2,7 +2,7 @@
 
 It creates nothing in AWS. It checks:
   - which account and region you are using
-  - that SageMaker quotas allow one small training job, one evaluation job and one endpoint
+  - that SageMaker quotas allow one small processing job (used to train and to evaluate) and one endpoint
   - with --test-model, that the Bedrock model answers one short prompt
 """
 
@@ -19,8 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 # Cheapest suitable types first. The first with a quota of at least 1 is used.
 NEEDS = {
-    "TRAINING_INSTANCE_TYPE": ("training job usage", ["ml.t3.large", "ml.m5.large", "ml.c5.xlarge", "ml.m5.xlarge"]),
-    "EVALUATION_INSTANCE_TYPE": ("processing job usage", ["ml.t3.medium", "ml.t3.large", "ml.m5.large", "ml.m5.xlarge"]),
+    "JOB_INSTANCE_TYPE": ("processing job usage", ["ml.t3.medium", "ml.t3.large", "ml.m5.large", "ml.m5.xlarge"]),
     "ENDPOINT_INSTANCE_TYPE": ("endpoint usage", ["ml.t2.medium", "ml.t2.large", "ml.m5.large", "ml.c5.large"]),
 }
 

@@ -1,6 +1,7 @@
 """Train the request classifier. SageMaker runs this inside the training container."""
 
 import os
+import tarfile
 from pathlib import Path
 
 import joblib
@@ -33,6 +34,15 @@ def save_model(model, version, model_dir):
     (model_dir / VERSION_FILE).write_text(f"{version}\n", encoding="utf-8")
 
 
+def pack_model(model_dir, archive_path):
+    """Pack the model files the way SageMaker hosting expects them."""
+    archive_path = Path(archive_path)
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive_path, "w:gz") as archive:
+        for name in (MODEL_FILE, VERSION_FILE):
+            archive.add(Path(model_dir) / name, arcname=name)
+
+
 def main():
     data_path = Path(os.environ.get("TRIAGE_DATA_PATH", ROOT / "data" / "requests.csv"))
     model_dir = Path(os.environ.get("TRIAGE_MODEL_DIR", ROOT / "artifacts" / "model"))
@@ -42,6 +52,8 @@ def main():
     model = build_model()
     model.fit(x_train, y_train)
     save_model(model, version, model_dir)
+    if os.environ.get("TRIAGE_MODEL_ARCHIVE"):
+        pack_model(model_dir, os.environ["TRIAGE_MODEL_ARCHIVE"])
     print(f"Trained version {version} on {len(x_train)} rows; {len(x_test)} rows held back for evaluation")
 
 

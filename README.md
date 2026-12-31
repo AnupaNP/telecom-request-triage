@@ -44,13 +44,13 @@ python pipeline/local_gate.py artifacts/evaluation.json
 
 ## Deploy to AWS
 
-Use [AWS CloudShell](https://console.aws.amazon.com/cloudshell) in `us-east-1`, signed in as an IAM admin user. It already has the AWS CLI, SAM CLI, Python and Docker. Push this repository to GitHub first, then in CloudShell:
+Use [AWS CloudShell](https://console.aws.amazon.com/cloudshell) in the region you will use, signed in with administrator access. The commands below use Mumbai (`ap-south-1`). It already has the AWS CLI, SAM CLI, Python and Docker. Push this repository to GitHub first, then in CloudShell:
 
 ```bash
 git clone https://github.com/OWNER/telecom-request-triage.git
 cd telecom-request-triage
 
-python3 scripts/00_preflight.py --test-model       # account, quotas, model access
+python3 scripts/00_preflight.py --region ap-south-1 --test-model   # account, quotas, model access
 python3 scripts/prepare_data.py                    # download and clean the dataset
 bash    scripts/01_run_pipeline.sh v1              # train, evaluate, gate, register
 python3 scripts/02_review_and_approve.py RUN_ARN   # read the report, then decide
@@ -94,7 +94,7 @@ SAM's own upload bucket (stack `aws-sam-cli-managed-default`) and the account's 
 |---|---|
 | `STOP ... no quota` | In the Service Quotas console, request 1 for the quota named in the message |
 | Bedrock mentions *use case details* | Submit the Anthropic form in the Bedrock console (Model catalog), wait 15 minutes, run the preflight again |
-| Bedrock access denied on a new account | AWS's Free plan has no Marketplace access, which Claude models need. Upgrade to the Paid plan, or pass an Amazon model with `--model-id` |
+| Bedrock access denied on a new account | Submit the Anthropic form in the Bedrock console, wait 15 minutes and try again. If it is still refused, pass another model with `--model-id` |
 | `tag already exists` | Use a new version name, such as `v2`. Image tags cannot be overwritten. |
 | `Deployment blocked` | The package is not approved. Run script 02 again. |
 | Workflow cannot assume the role | Run script 03 again with the exact OWNER/REPO, and deploy from `main` |

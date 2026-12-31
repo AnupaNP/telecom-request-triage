@@ -80,9 +80,6 @@ Resources:
                 Action: sagemaker:DescribeModelPackage
                 Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:model-package/${ProjectStackName}-registry/*'
               - Effect: Allow
-                Action: sagemaker:DescribeTrainingJob
-                Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:training-job/*'
-              - Effect: Allow
                 Action: sagemaker:DescribeProcessingJob
                 Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:processing-job/*'
               - Effect: Allow

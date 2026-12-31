@@ -4,7 +4,7 @@ An ML model routes each customer request to one of seven teams. A foundation mod
 
 ## 1. Architecture and implementation
 
-- **TF-IDF and logistic regression on SageMaker:** cheap, fast and explainable. One pipeline trains, evaluates, gates and registers every candidate.
+- **TF-IDF and logistic regression on SageMaker:** cheap, fast and explainable. One pipeline trains, evaluates, gates and registers every candidate. Training runs as a processing job, because this new AWS account has no quota for CPU training jobs.
 - **Separate GitHub Actions deployment with OIDC:** its own permissions, and no stored AWS keys.
 - **One Lambda behind an IAM-protected API:** unsigned calls get HTTP 403.
 - **The FM never decides the route:** an FM fault cannot misroute a request.
