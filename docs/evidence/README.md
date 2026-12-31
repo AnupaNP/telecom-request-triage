@@ -1,6 +1,6 @@
 # Evidence
 
-Save each file here with the name shown. Hide your AWS account ID if you make the repo public.
+Screenshots are from the live AWS run on 31 December 2026. The AWS account ID is hidden.
 
 | Rubric item (marks) | Evidence | File |
 |---|---|---|
@@ -14,8 +14,8 @@ Save each file here with the name shown. Hide your AWS account ID if you make th
 | FM integration (10) | `06_call_api.py normal` | `06-fm-normal.png` |
 | Output validation (8) | `06_call_api.py normal --simulate fm_invalid_output` | `07-invalid-output.png` |
 | PII handling (8) | `06_call_api.py pii`, showing `textSentToFoundationModel` | `08-pii.png` |
-| Output safety (8) | `06_call_api.py normal --simulate fm_unsafe_output` and `06_call_api.py prompt_attack` | `09-unsafe.png` |
+| Output safety (8) | `06_call_api.py normal --simulate fm_unsafe_output` and `06_call_api.py prompt_attack` | `09-unsafe.png`, `09-prompt-attack.png` |
 | Failure handling (6) | `06_call_api.py normal --simulate fm_timeout` | `10-fm-timeout.png` |
 | Cost clean-up | Output of `99_cleanup.sh all` | `11-cleanup.png` |
 
-Demo video: `[link]`
+Demo video (4 min 15 s, captions, no sound): [docs/demo.mp4](../demo.mp4)

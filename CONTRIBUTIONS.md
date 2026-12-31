@@ -27,4 +27,4 @@ Training data: Bitext Telco dataset (CDLA-Sharing-1.0), see [data/README.md](dat
 
 The files marked new or adapted, and the documents, were drafted with Claude (Anthropic).
 
-My own work: `[write what you did yourself, for example: chose the use case and dataset, set or changed the release criteria, reviewed the code, ran the pipeline, approved the model, deployed, tested, recorded the demo]`
+My own work: I chose the use case and the dataset, submitted the proposal, and agreed the release criteria. I set up the GitHub repository and the AWS account, trained and tested the model on my laptop, ran the pipeline on AWS, reviewed the scores and approved version v1 with a reason. I deployed the model and the app, ran the safety and failure tests, and recorded the demo. Claude edited my recording and added the captions.
